@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Rio Lagartos Boat Tours">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6336C"/><stop offset="1" stop-color="#F0507F"/></linearGradient>
+    <clipPath id="c"><circle cx="32" cy="32" r="32"/></clipPath>
+    <clipPath id="w"><rect x="0" y="0" width="64" height="42"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <circle cx="32" cy="32" r="32" fill="url(#g)"/>
+    <g clip-path="url(#w)"><circle cx="32" cy="38" r="13" fill="#FFF7F2"/></g>
+    <g fill="none" stroke="#8FE3B5" stroke-width="3" stroke-linecap="round">
+      <path d="M10 42q5.5-5 11 0t11 0t11 0t11 0"/>
+      <path d="M10 48q5.5-5 11 0t11 0t11 0t11 0"/>
+      <path d="M10 54q5.5-5 11 0t11 0t11 0t11 0"/>
+    </g>
+    <path d="M43 31c7-3 9-11 3-14-3-1.5-6 .5-5 3" fill="none" stroke="#FFF7F2" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M41 20l-3.6 2.4" stroke="#8FE3B5" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

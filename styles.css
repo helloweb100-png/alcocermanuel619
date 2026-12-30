@@ -141,9 +141,9 @@ h3{font-size:clamp(1.35rem,4vw,2rem);line-height:1.15}
 @keyframes blink{50%{opacity:.25;transform:scale(.7)}}
 .sub{font-size:1.125rem;color:var(--bosque-2);max-width:52ch;margin-top:1.4rem}
 .ticker{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:1.1rem;font-weight:600;font-size:1rem}
-.tick{display:inline-block;height:1.5em;overflow:hidden;vertical-align:bottom}
+.tick{display:inline-block;height:1.5em;overflow:hidden;vertical-align:bottom;font-size:1.15em;padding-right:.2em}
 .tick-list{display:grid;animation:tick 12s ease-in-out infinite}
-.tick-list b{height:1.5em;line-height:1.5em;color:var(--rosa);font-family:var(--f-display);font-style:italic;font-size:1.15em;font-weight:600}
+.tick-list b{height:1.5em;line-height:1.5em;color:var(--rosa);font-family:var(--f-display);font-style:italic;font-weight:600}
 @keyframes tick{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-1.5em)}40%,56%{transform:translateY(-3em)}60%,76%{transform:translateY(-4.5em)}80%,96%{transform:translateY(-6em)}100%{transform:translateY(-7.5em)}}
 .ctas{display:grid;gap:.8rem;margin-top:1.8rem}
 .grad .w>span,html:not(.js-ok) .grad{background:linear-gradient(100deg,var(--rosa),var(--sol),var(--rosa-l),var(--rosa));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gshift 7s ease-in-out infinite}
@@ -342,6 +342,7 @@ html:not(.js-ok) .mw{opacity:1}
 .g-big{grid-column:span 2;grid-row:span 2}
 .g-wide{grid-column:span 2}
 .g-tall,.g-tall2{grid-row:span 2}
+@media (max-width:899px){.g-tall2{grid-column:span 2}}
 .tile{position:relative;border-radius:20px;overflow:hidden;background:var(--menta-bg)}
 .tile-btn{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;display:block}
 .t-img{position:absolute;inset:0;--e:clamp(0,calc(var(--p)*2.4 - .5 - var(--d,0)*.1),1);clip-path:inset(calc(14% * (1 - var(--e))) round 20px);transform:scale(calc(1.18 - .18*var(--e)));transition:filter .4s}
@@ -503,6 +504,20 @@ html:not(.js-ok) .qa-body{grid-template-rows:1fr}
 /* Partículas de éxito */
 .petal{position:fixed;width:12px;height:18px;border-radius:70% 0 70% 0;pointer-events:none;z-index:200}
 
+/* ---------- RESERVACIONES, CAPITÁN Y COMENTARIOS ---------- */
+.hero-res{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;margin-top:1.2rem;font-weight:700}
+.hero-res a{display:inline-flex;align-items:center;gap:.45rem;font-size:1.3rem;font-weight:800;color:var(--verde);text-decoration:none;white-space:nowrap}
+.hero-res svg{width:22px;height:22px}
+.capitan{background:var(--crema)}
+.cap-grid,.com-in{display:grid;gap:2.5rem}
+.com-in{gap:0;max-width:680px}
+.cap-video{width:min(100%,340px);margin-inline:auto;border-radius:28px;overflow:hidden;box-shadow:var(--sombra);background:var(--bosque-900)}
+.cap-video video{width:100%;height:auto;aspect-ratio:478/850;object-fit:cover}
+.cap-res{display:grid;gap:.2rem;margin:1.6rem 0}
+.cap-res span{font:700 .78rem/1.2 var(--f-text);text-transform:uppercase;letter-spacing:.1em;color:var(--verde)}
+.cap-res a{font:600 clamp(2rem,8vw,3.2rem)/1.1 var(--f-display);color:var(--rosa);text-decoration:none}
+.comenta{background:linear-gradient(180deg,var(--crema),var(--rosa-xxl))}
+
 /* ==========================================================
    ≥ 640
    ========================================================== */
@@ -559,7 +574,8 @@ html:not(.js-ok) .qa-body{grid-template-rows:1fr}
   .bano-txt{grid-column:7/13;grid-row:1}
   .blobimg{width:520px}
   .pol-a{width:150px}.pol-b{width:200px}
-  .mosaico{grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(3,clamp(150px,17vw,260px));grid-auto-rows:auto;gap:.8rem}
+  .cap-grid{grid-template-columns:5fr 7fr;align-items:center;gap:4rem}
+  .mosaico{grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(3,clamp(150px,17vw,260px)) clamp(280px,34vw,520px);grid-auto-rows:auto;gap:.8rem}
   .mosaico .tile{grid-column:auto;grid-row:auto}
   .mosaico .tile:nth-child(1){grid-column:1/5;grid-row:1/3}
   .mosaico .tile:nth-child(2){grid-column:5/7;grid-row:1}
@@ -573,6 +589,7 @@ html:not(.js-ok) .qa-body{grid-template-rows:1fr}
   .mosaico .tile:nth-child(10){grid-column:11/13;grid-row:1}
   .mosaico .tile:nth-child(11){grid-column:7/10;grid-row:3}
   .mosaico .tile:nth-child(12){grid-column:10/13;grid-row:3}
+  .mosaico .tile.g-pano{grid-column:1/-1;grid-row:4}
   .bento{grid-template-columns:repeat(12,1fr)}
   .bc-a{grid-column:1/8;min-height:340px}
   .bc-b{grid-column:8/13}

@@ -5,7 +5,7 @@
    ========================================================== */
 
 /* Único lugar donde vive el número de WhatsApp (formato 52 + 10 dígitos). */
-const WHATSAPP_NUMBER = "529861064458";
+const WHATSAPP_NUMBER = "529861054458";
 
 (() => {
   'use strict';
@@ -34,7 +34,8 @@ const WHATSAPP_NUMBER = "529861064458";
     listo: 'Hola Rio Lagartos Boat Tours, estoy listo para reservar mi recorrido en lancha.',
     precio: 'Hola Rio Lagartos Boat Tours, quiero conocer el precio y la disponibilidad del recorrido en lancha.',
     faq: 'Hola Rio Lagartos Boat Tours, tengo una duda sobre el recorrido en lancha.',
-    cierre: 'Hola Rio Lagartos Boat Tours, quiero reservar mi recorrido en lancha ahora.'
+    cierre: 'Hola Rio Lagartos Boat Tours, quiero reservar mi recorrido en lancha ahora.',
+    capitan: 'Hola capitán Manuel, quiero hacer una reservación para un recorrido en lancha.'
   };
   const waEls = $$('[data-wa]');
   if (WHATSAPP_NUMBER) {
@@ -523,6 +524,20 @@ const WHATSAPP_NUMBER = "529861064458";
     window.open(waLink(texto), '_blank', 'noopener');
     $('#ok').hidden = false;
     petals($('#btn-enviar'));
+  });
+
+  /* ---------- Comentarios del tour (se envían por WhatsApp) ---------- */
+  const formCom = $('#form-comentario');
+  formCom.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = $('#c-nombre').value.trim();
+    const texto = $('#c-texto').value.trim();
+    $('#err-c-nombre').textContent = nombre ? '' : 'Escribe tu nombre.';
+    $('#err-c-texto').textContent = texto ? '' : 'Escribe tu comentario.';
+    if (!nombre || !texto) { $(nombre ? '#c-texto' : '#c-nombre').focus(); return; }
+    if (!WHATSAPP_NUMBER) return;
+    window.open(waLink(`Hola Rio Lagartos Boat Tours, quiero dejar mi comentario del tour.\nNombre: ${nombre}\nCalificación: ${$('#c-calif').value}\nComentario: ${texto}`), '_blank', 'noopener');
+    $('#c-ok').hidden = false;
   });
 
   /* ---------- Galería: videos y lightbox ---------- */
